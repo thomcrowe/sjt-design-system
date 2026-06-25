@@ -1,0 +1,46 @@
+/* ============================================================
+   Saint John's Episcopal — Tulsa
+   Brand tokens (CSS custom properties)
+   Drop this into any project and reference var(--sjt-*).
+   ============================================================ */
+
+:root {
+  /* ---- Color ---- */
+  --sjt-blue:    #1F4E79; /* Cathedral Blue  — headers, links, primary buttons */
+  --sjt-gold:    #C8A24A; /* Liturgical Gold — accents, rules, badges (sparingly) */
+  --sjt-char:    #2B2B2B; /* Charcoal        — body text, icons */
+  --sjt-ivory:   #F7F4EF; /* Warm Ivory      — backgrounds, section blocks */
+  --sjt-slate:   #6B7280; /* Slate Gray      — captions, metadata */
+  --sjt-green:   #2F5D50; /* Deep Green      — seasonal / stewardship accents */
+
+  /* Support tints */
+  --sjt-ivory-2:    #EFEAE0; /* deeper ivory — alt rows */
+  --sjt-gold-wash:  #F5EFE0; /* pale gold — callout backgrounds */
+  --sjt-white:      #FFFFFF;
+
+  /* ---- Typography ---- */
+  --sjt-serif: 'Cormorant Garamond', Georgia, serif; /* display & emphasis */
+  --sjt-sans:  'Source Sans 3', system-ui, sans-serif; /* body & UI */
+  /* Print/Word equivalents: Georgia (serif), Calibri (sans) */
+
+  /* ---- Type scale ---- */
+  --sjt-h1: clamp(40px, 7vw, 68px);
+  --sjt-h2: clamp(28px, 4vw, 40px);
+  --sjt-body: 17px;
+  --sjt-caption: 13px;
+  --sjt-line: 1.6;
+
+  /* ---- Misc ---- */
+  --sjt-radius: 4px;
+  --sjt-rule: 1px solid rgba(43, 43, 43, .14);
+}
+
+/* ---- Optional base helpers ---- */
+.sjt-heading { font-family: var(--sjt-serif); color: var(--sjt-blue); font-weight: 600; }
+.sjt-eyebrow { font-family: var(--sjt-sans); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; color: var(--sjt-gold); }
+.sjt-body    { font-family: var(--sjt-sans); font-size: var(--sjt-body); line-height: var(--sjt-line); color: var(--sjt-char); }
+
+.sjt-btn { display:inline-block; font-family:var(--sjt-sans); font-weight:600; padding:13px 26px; border-radius:3px; text-decoration:none; border:1.5px solid transparent; cursor:pointer; transition:all .18s ease; }
+.sjt-btn--primary { background:var(--sjt-blue); color:var(--sjt-ivory); }
+.sjt-btn--gold    { background:var(--sjt-gold); color:var(--sjt-char); }
+.sjt-btn--ghost   { background:transparent; color:var(--sjt-blue); border-color:var(--sjt-blue); }

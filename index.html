@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint John's Episcopal — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1F4E79;      /* Cathedral Blue  */
+    --gold:#C8A24A;      /* Liturgical Gold */
+    --char:#2B2B2B;      /* Charcoal        */
+    --ivory:#F7F4EF;     /* Warm Ivory      */
+    --ivory-2:#EFEAE0;   /* Deeper Ivory    */
+    --slate:#6B7280;     /* Slate Gray      */
+    --green:#2F5D50;     /* Deep Green      */
+    --gold-wash:#F5EFE0; /* Pale gold callout */
+    --white:#FFFFFF;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Source Sans 3', system-ui, sans-serif;
+    --rule:1px solid rgba(43,43,43,.14);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ivory);
+    color:var(--char);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+
+  /* ---------- header ---------- */
+  header{
+    background:var(--blue);
+    color:var(--ivory);
+    padding:72px 0 60px;
+    border-bottom:4px solid var(--gold);
+  }
+  .eyebrow{
+    font-family:var(--sans);
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:12px;
+    font-weight:600;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .cross{
+    width:46px;height:46px;margin-bottom:26px;
+    display:block;
+  }
+  .cross rect{fill:var(--gold)}
+  h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(40px,7vw,68px);
+    line-height:1.04;
+    letter-spacing:.01em;
+  }
+  header p.lede{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:clamp(19px,2.4vw,24px);
+    color:rgba(247,244,239,.82);
+    margin-top:20px;
+    max-width:52ch;
+  }
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:64px 0;border-bottom:var(--rule)}
+  .sec-num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:20px;
+    color:var(--gold);
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,4vw,40px);
+    color:var(--blue);
+    line-height:1.1;
+    margin:6px 0 8px;
+  }
+  .sec-sub{color:var(--slate);max-width:60ch;margin-bottom:34px}
+  h3{
+    font-family:var(--sans);
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:13px;
+    font-weight:700;
+    color:var(--green);
+    margin:34px 0 16px;
+  }
+
+  /* ---------- color ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .swatch{
+    border:var(--rule);
+    background:var(--white);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .swatch .chip{height:96px}
+  .swatch .meta{padding:12px 14px}
+  .swatch .name{font-weight:600;font-size:15px}
+  .swatch .hex{font-size:13px;color:var(--slate);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  .swatch .role{font-size:12px;color:var(--slate);margin-top:6px;line-height:1.4}
+
+  /* ---------- type specimen ---------- */
+  .specimen{background:var(--white);border:var(--rule);border-radius:4px;padding:30px 32px;margin-bottom:18px}
+  .specimen .label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--slate);margin-bottom:14px}
+  .disp-xl{font-family:var(--serif);font-weight:500;font-size:52px;color:var(--blue);line-height:1.05}
+  .disp-italic{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--gold)}
+  .body-spec{font-family:var(--sans);font-size:18px;line-height:1.65;max-width:62ch}
+  .caption-spec{font-family:var(--sans);font-size:13px;letter-spacing:.04em;color:var(--slate);text-transform:uppercase}
+  .scale-row{display:flex;align-items:baseline;gap:20px;padding:12px 0;border-bottom:var(--rule)}
+  .scale-row:last-child{border-bottom:none}
+  .scale-row .tok{font-family:var(--sans);font-size:12px;color:var(--slate);width:120px;flex-shrink:0;text-transform:uppercase;letter-spacing:.1em}
+  .scale-row .ex{font-family:var(--serif);color:var(--char)}
+
+  /* ---------- component cards ---------- */
+  .btn{
+    display:inline-block;font-family:var(--sans);font-weight:600;font-size:15px;
+    padding:13px 26px;border-radius:3px;text-decoration:none;letter-spacing:.02em;
+    border:1.5px solid transparent;cursor:pointer;transition:all .18s ease;
+  }
+  .btn-primary{background:var(--blue);color:var(--ivory)}
+  .btn-primary:hover{background:#16395a}
+  .btn-gold{background:var(--gold);color:var(--char)}
+  .btn-gold:hover{background:#b8923f}
+  .btn-ghost{background:transparent;color:var(--blue);border-color:var(--blue)}
+  .btn-ghost:hover{background:var(--blue);color:var(--ivory)}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+
+  .callout{
+    background:var(--gold-wash);
+    border-left:4px solid var(--gold);
+    padding:22px 26px;border-radius:0 4px 4px 0;margin:8px 0;
+  }
+  .callout .k{font-family:var(--sans);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px}
+  .callout p{font-family:var(--serif);font-size:21px;font-style:italic;color:var(--char)}
+
+  .quote{
+    border-top:3px solid var(--gold);
+    background:var(--white);
+    padding:30px 32px;border-radius:0 0 4px 4px;
+  }
+  .quote blockquote{font-family:var(--serif);font-size:25px;line-height:1.4;color:var(--blue)}
+  .quote cite{display:block;margin-top:16px;font-family:var(--sans);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--slate);font-style:normal}
+
+  .infocard{
+    background:var(--white);border:var(--rule);border-top:3px solid var(--blue);
+    border-radius:0 0 4px 4px;padding:26px 28px;
+  }
+  .infocard .eb{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:10px}
+  .infocard h4{font-family:var(--serif);font-weight:600;font-size:24px;color:var(--blue);margin-bottom:10px}
+  .infocard p{color:var(--char);font-size:16px}
+  .infocard .det{margin-top:16px;padding-top:14px;border-top:var(--rule);font-size:14px;color:var(--slate)}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+  /* ---------- principles / do-dont ---------- */
+  .principle{display:flex;gap:18px;padding:20px 0;border-bottom:var(--rule)}
+  .principle:last-child{border-bottom:none}
+  .principle .n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--gold);width:46px;flex-shrink:0;line-height:1}
+  .principle .b strong{font-family:var(--serif);font-size:21px;color:var(--blue);font-weight:600;display:block;margin-bottom:4px}
+  .principle .b span{color:var(--char);font-size:16px}
+
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:640px){.dd{grid-template-columns:1fr}}
+  .dd .col{background:var(--white);border:var(--rule);border-radius:4px;padding:22px 24px}
+  .dd .col h4{font-family:var(--sans);text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin-bottom:14px;font-weight:700}
+  .dd .do h4{color:var(--green)}
+  .dd .dont h4{color:#9c3b4e}
+  .dd ul{list-style:none}
+  .dd li{padding:7px 0 7px 22px;position:relative;font-size:15px;line-height:1.5;border-bottom:var(--rule)}
+  .dd li:last-child{border-bottom:none}
+  .dd .do li:before{content:"✕";position:absolute;left:0;color:var(--green);font-weight:700;content:"✓"}
+  .dd .dont li:before{content:"✕";position:absolute;left:0;color:#9c3b4e;font-weight:700}
+
+  /* ---------- usage block for Claude Design ---------- */
+  .prompt-block{
+    background:var(--blue);color:var(--ivory);border-radius:5px;padding:26px 28px;
+    font-family:var(--sans);font-size:15px;line-height:1.7;
+  }
+  .prompt-block .k{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-bottom:14px}
+  .prompt-block code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:#cfe3f0;display:block;white-space:pre-wrap}
+
+  footer{padding:48px 0 60px;text-align:center;color:var(--slate);font-size:14px}
+  footer .cross{margin:0 auto 16px}
+  footer .cross rect{fill:var(--gold)}
+
+  a.skip{position:absolute;left:-999px}
+  a.skip:focus{left:16px;top:16px;position:fixed;background:var(--gold);color:var(--char);padding:10px 16px;border-radius:4px;z-index:99}
+</style>
+</head>
+<body>
+<a href="#color" class="skip">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <svg class="cross" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="16" y="2" width="8" height="36"/>
+      <rect x="2" y="16" width="36" height="8"/>
+    </svg>
+    <div class="eyebrow">Saint John's Episcopal · Tulsa</div>
+    <h1>Design System</h1>
+    <p class="lede">A visual language rooted in Holy Scripture and the historic Christian faith — ecclesial, timeless, and unmistakably ours.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- COLOR -->
+<section id="color">
+  <div class="wrap">
+    <span class="sec-num">i.</span>
+    <h2>Color</h2>
+    <p class="sec-sub">Six liturgical tones meant to feel sacred rather than corporate. Cathedral Blue leads; Liturgical Gold accents and never dominates.</p>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#1F4E79"></div>
+        <div class="meta"><div class="name">Cathedral Blue</div><div class="hex">#1F4E79</div><div class="role">Headers, links, primary buttons</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#C8A24A"></div>
+        <div class="meta"><div class="name">Liturgical Gold</div><div class="hex">#C8A24A</div><div class="role">Accents, rules, badges, emphasis</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#2B2B2B"></div>
+        <div class="meta"><div class="name">Charcoal</div><div class="hex">#2B2B2B</div><div class="role">Body text, icons</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#F7F4EF;border-bottom:var(--rule)"></div>
+        <div class="meta"><div class="name">Warm Ivory</div><div class="hex">#F7F4EF</div><div class="role">Page background, section blocks</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#6B7280"></div>
+        <div class="meta"><div class="name">Slate Gray</div><div class="hex">#6B7280</div><div class="role">Captions, metadata, sublabels</div></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#2F5D50"></div>
+        <div class="meta"><div class="name">Deep Green</div><div class="hex">#2F5D50</div><div class="role">Seasonal &amp; stewardship accents</div></div>
+      </div>
+    </div>
+    <h3>Pairing rules</h3>
+    <div class="callout">
+      <div class="k">Discipline</div>
+      <p>Blue and ivory carry the page. Gold appears in small, deliberate measures — a rule, a label, a single highlighted word. If gold is doing more than accenting, pull it back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section id="type">
+  <div class="wrap">
+    <span class="sec-num">ii.</span>
+    <h2>Typography</h2>
+    <p class="sec-sub">A characterful serif for display and emphasis; a clean, highly legible sans for everything you read at length. Cormorant Garamond pairs with Source Sans 3 on the web; Georgia and Calibri are the document equivalents for Word/print.</p>
+
+    <div class="specimen">
+      <div class="label">Display — Cormorant Garamond</div>
+      <div class="disp-xl">The faith once delivered</div>
+      <div class="disp-italic" style="margin-top:14px">to the saints</div>
+    </div>
+
+    <div class="specimen">
+      <div class="label">Body — Source Sans 3</div>
+      <p class="body-spec">Rooted in Holy Scripture and the historic Christian faith, we proclaim the Gospel through the rich tradition of Anglican worship and teaching. Body copy stays generous — sixteen to eighteen pixels, with line height between 1.5 and 1.7 for long-form reading.</p>
+    </div>
+
+    <div class="specimen">
+      <div class="label">Caption / metadata — Source Sans 3</div>
+      <div class="caption-spec">Sundays · 8 & 10 AM · Wednesdays · 5:30 PM</div>
+    </div>
+
+    <h3>Type scale</h3>
+    <div class="specimen" style="padding-top:8px;padding-bottom:8px">
+      <div class="scale-row"><span class="tok">Display / H1</span><span class="ex" style="font-size:44px;font-weight:500;color:var(--blue)">Aa</span></div>
+      <div class="scale-row"><span class="tok">Heading / H2</span><span class="ex" style="font-size:32px;font-weight:600;color:var(--blue)">Aa</span></div>
+      <div class="scale-row"><span class="tok">Subhead / H3</span><span class="ex" style="font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-family:var(--sans);color:var(--green)">Section label</span></div>
+      <div class="scale-row"><span class="tok">Body</span><span class="ex" style="font-size:18px;font-family:var(--sans)">Reading size</span></div>
+      <div class="scale-row"><span class="tok">Caption</span><span class="ex" style="font-size:13px;font-family:var(--sans);color:var(--slate);text-transform:uppercase;letter-spacing:.06em">Metadata</span></div>
+    </div>
+    <div class="callout">
+      <div class="k">Rule</div>
+      <p>Headings in sentence case, never all-caps. Save uppercase for short eyebrows and labels only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="components">
+  <div class="wrap">
+    <span class="sec-num">iii.</span>
+    <h2>Components</h2>
+    <p class="sec-sub">Reusable pieces drawn from the parish's actual needs — worship times, collects, invitations, stewardship.</p>
+
+    <h3>Buttons</h3>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#">Plan your visit</a>
+      <a class="btn btn-gold" href="#">Give</a>
+      <a class="btn btn-ghost" href="#">Listen to sermons</a>
+    </div>
+
+    <h3>Liturgical callout</h3>
+    <div class="callout">
+      <div class="k">Collect of the day</div>
+      <p>Almighty God, to whom all hearts are open, all desires known, and from whom no secrets are hid…</p>
+    </div>
+
+    <h3>Pull quote</h3>
+    <div class="quote">
+      <blockquote>Join us for worship and the Holy Eucharist.</blockquote>
+      <cite>Saint John's Episcopal Church · Tulsa, Oklahoma</cite>
+    </div>
+
+    <h3>Info cards</h3>
+    <div class="grid-2">
+      <div class="infocard">
+        <div class="eb">Sunday worship</div>
+        <h4>Holy Eucharist</h4>
+        <p>Two celebrations each Lord's Day — a quiet early service and choral mid-morning.</p>
+        <div class="det">8:00 AM &amp; 10:00 AM · 4200 S. Atlanta Pl.</div>
+      </div>
+      <div class="infocard">
+        <div class="eb">Midweek</div>
+        <h4>Wednesday Eucharist</h4>
+        <p>A simple said service in the rhythm of the week.</p>
+        <div class="det">5:30 PM · Nave</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE / PRINCIPLES -->
+<section id="principles">
+  <div class="wrap">
+    <span class="sec-num">iv.</span>
+    <h2>Voice &amp; principles</h2>
+    <p class="sec-sub">How the brand carries itself — anglo-orthodox in sensibility, welcoming without dilution.</p>
+
+    <div class="principle">
+      <div class="n">1</div>
+      <div class="b"><strong>Reverent, not stiff</strong><span>Dignified and warm at once. Gravitas without coldness; welcome without losing the weight of the tradition.</span></div>
+    </div>
+    <div class="principle">
+      <div class="n">2</div>
+      <div class="b"><strong>Tradition with a capital T</strong><span>Scripture and the historic faith are named plainly. Avoid vague language like "vibrant" that says nothing.</span></div>
+    </div>
+    <div class="principle">
+      <div class="n">3</div>
+      <div class="b"><strong>Restraint is the aesthetic</strong><span>White space, one accent at a time, clean serifs. The beauty is in what's left out.</span></div>
+    </div>
+    <div class="principle">
+      <div class="n">4</div>
+      <div class="b"><strong>Plain, active words</strong><span>"Plan your visit," not "Submit." Say what happens. Specific beats clever.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DO / DON'T -->
+<section id="usage">
+  <div class="wrap">
+    <span class="sec-num">v.</span>
+    <h2>Do &amp; don't</h2>
+    <p class="sec-sub"></p>
+    <div class="dd">
+      <div class="col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Lead with Cathedral Blue and Warm Ivory</li>
+          <li>Use gold as a thin rule, label, or single highlight</li>
+          <li>Set headings in serif, sentence case</li>
+          <li>Keep body text 16–18px, line height 1.5–1.7</li>
+          <li>Use the square cross as a quiet mark</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>Don't</h4>
+        <ul>
+          <li>Flood pages with gold or gradients</li>
+          <li>Set headings in all-caps or decorative fonts</li>
+          <li>Reach for the teal/pink Beyond palette</li>
+          <li>Use cheesy "youth group" graphics</li>
+          <li>Describe the parish as merely "vibrant"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USING IN CLAUDE DESIGN -->
+<section id="claude-design" style="border-bottom:none">
+  <div class="wrap">
+    <span class="sec-num">vi.</span>
+    <h2>Using this in Claude Design</h2>
+    <p class="sec-sub">Paste this token block at the top of any Claude Design request so every artifact comes out on-brand.</p>
+    <div class="prompt-block">
+      <div class="k">Brand tokens — Saint John's Episcopal, Tulsa</div>
+      <code>COLORS
+Cathedral Blue #1F4E79 — headers, links, primary buttons
+Liturgical Gold #C8A24A — accents, rules, badges (sparingly)
+Charcoal       #2B2B2B — body text
+Warm Ivory     #F7F4EF — backgrounds
+Slate Gray     #6B7280 — captions, metadata
+Deep Green     #2F5D50 — seasonal / stewardship accents
+
+TYPE
+Display/emphasis: Cormorant Garamond (web) / Georgia (print)
+Body/UI: Source Sans 3 (web) / Calibri (print)
+Headings sentence case, never all-caps. Body 16–18px, line height 1.5–1.7.
+
+FEEL
+Anglo-orthodox, reverent, restrained. Blue + ivory carry; gold accents only.
+Square cross as a quiet mark. No teal/pink, no gradients, no "vibrant."</code>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <svg class="cross" viewBox="0 0 40 40" aria-hidden="true" style="width:34px;height:34px">
+    <rect x="16" y="2" width="8" height="36"/>
+    <rect x="2" y="16" width="36" height="8"/>
+  </svg>
+  Saint John's Episcopal Church · 4200 S. Atlanta Pl., Tulsa, OK 74105
+</footer>
+
+</body>
+</html>
